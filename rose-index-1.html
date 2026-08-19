@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose — لسه مش موجودة، إحنا هنبنيها مع بعض</title>
+<meta name="description" content="Rose كافيه ومكتبة حلم لسه مش موجود. إحنا بنبنيه أونلاين مع الناس قبل ما يبقى مكان حقيقي.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#F8F1E6;
+    --cream-2:#F1E6D3;
+    --coffee:#2E2019;
+    --coffee-2:#4A342A;
+    --rose:#C4707D;
+    --rose-deep:#9C4A56;
+    --gold:#C89B4A;
+    --ink:#241A14;
+    --paper:#FFFCF6;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+  }
+
+  a{text-decoration:none;color:inherit;}
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    background-image:radial-gradient(circle at 1px 1px, rgba(46,32,25,.04) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; right:0; left:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(248,241,230,.92), rgba(248,241,230,0));
+    backdrop-filter:blur(2px);
+  }
+  .logo{font-size:1.6rem; color:var(--rose-deep); letter-spacing:1px;}
+  .nav-links{display:flex; gap:28px; font-size:.95rem; font-weight:500;}
+  .nav-links a{position:relative; padding-bottom:4px; opacity:.8; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a::after{
+    content:''; position:absolute; bottom:0; right:0; width:0%; height:2px;
+    background:var(--gold); transition:width .3s;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  @media(max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:120px 6vw 60px;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(196,112,125,.18), transparent 60%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+  }
+
+  #cup-canvas{
+    width:min(340px, 70vw);
+    height:min(340px, 70vw);
+    margin-bottom:8px;
+  }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:.85rem; font-weight:700; letter-spacing:2px;
+    color:var(--rose-deep); text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow::before, .eyebrow::after{content:''; width:24px; height:1px; background:var(--rose-deep); opacity:.5;}
+
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.25;
+    color:var(--coffee);
+    max-width:16ch;
+  }
+  .hero h1 span{color:var(--rose-deep);}
+
+  .hero p.sub{
+    margin-top:22px;
+    font-size:clamp(1.05rem, 2vw, 1.3rem);
+    color:var(--coffee-2);
+    max-width:44ch;
+    line-height:1.9;
+    font-weight:400;
+  }
+
+  .hero-cta{
+    margin-top:38px;
+    display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
+  }
+
+  .btn{
+    padding:15px 34px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:1rem;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .25s, box-shadow .25s;
+    border:1.5px solid transparent;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--rose-deep); color:var(--paper); box-shadow:0 10px 26px -10px rgba(156,74,86,.6);}
+  .btn-primary:hover{box-shadow:0 16px 32px -10px rgba(156,74,86,.75);}
+  .btn-ghost{border-color:var(--coffee); color:var(--coffee);}
+  .btn-ghost:hover{background:var(--coffee); color:var(--paper);}
+
+  .scroll-hint{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    font-size:.8rem; color:var(--coffee-2); opacity:.6;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-hint span{width:1px; height:34px; background:var(--coffee-2); animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{
+    0%{transform:scaleY(0); transform-origin:top;}
+    50%{transform:scaleY(1); transform-origin:top;}
+    50.1%{transform-origin:bottom;}
+    100%{transform:scaleY(0); transform-origin:bottom;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:120px 6vw;}
+  .section-inner{max-width:1080px; margin:0 auto;}
+  .eyebrow-sm{
+    font-size:.8rem; font-weight:700; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  h2.title{font-size:clamp(1.9rem, 4vw, 2.8rem); color:var(--coffee); margin-bottom:20px;}
+  .lead{font-size:1.15rem; line-height:2; color:var(--coffee-2); max-width:62ch;}
+
+  /* ---------- STORY (idea) ---------- */
+  .idea{background:var(--paper);}
+  .idea-grid{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:start;
+  }
+  @media(max-width:860px){ .idea-grid{grid-template-columns:1fr;} }
+
+  .idea-quote{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(1.4rem,2.6vw,1.9rem);
+    color:var(--rose-deep);
+    line-height:1.8;
+    border-right:3px solid var(--gold);
+    padding-right:22px;
+    margin-top:18px;
+  }
+
+  /* ---------- TIMELINE (the arc) ---------- */
+  .arc{background:var(--coffee); color:var(--cream);}
+  .arc h2.title{color:var(--cream);}
+  .arc .eyebrow-sm{color:var(--rose);}
+  .arc .lead{color:#D9C9BB;}
+
+  .timeline{
+    margin-top:60px;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:18px; position:relative;
+  }
+  @media(max-width:900px){ .timeline{grid-template-columns:1fr; gap:0;} }
+
+  .tl-item{
+    position:relative; padding-top:34px;
+  }
+  .tl-item::before{
+    content:''; position:absolute; top:0; right:0; width:12px; height:12px; border-radius:50%;
+    background:var(--rose); box-shadow:0 0 0 4px rgba(196,112,125,.25);
+  }
+  .tl-item::after{
+    content:''; position:absolute; top:5px; right:12px; left:-12px; height:2px; background:rgba(217,201,187,.25);
+  }
+  .timeline .tl-item:last-child::after{display:none;}
+  @media(max-width:900px){
+    .tl-item{padding-right:34px; padding-top:0; padding-bottom:36px; border-right:2px solid rgba(217,201,187,.25); margin-right:5px;}
+    .tl-item::before{top:2px; right:-5px;}
+    .tl-item::after{display:none;}
+  }
+
+  .tl-num{font-family:'Aref Ruqaa',serif; font-size:1.4rem; color:var(--gold); margin-bottom:8px; display:block;}
+  .tl-item h3{font-size:1.15rem; margin-bottom:8px; color:var(--cream);}
+  .tl-item p{font-size:.92rem; color:#C7B7A9; line-height:1.8;}
+
+  /* ---------- PARTICIPATION ---------- */
+  .participate{background:var(--cream-2);}
+  .cards{
+    margin-top:50px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  @media(max-width:860px){ .cards{grid-template-columns:1fr 1fr;} }
+  @media(max-width:560px){ .cards{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--paper);
+    border-radius:20px;
+    padding:28px 24px;
+    box-shadow:0 14px 30px -20px rgba(46,32,25,.35);
+    transition:transform .3s, box-shadow .3s;
+    border:1px solid rgba(46,32,25,.06);
+  }
+  .card:hover{transform:translateY(-6px); box-shadow:0 22px 36px -18px rgba(46,32,25,.4);}
+  .card .ic{font-size:1.8rem; margin-bottom:14px; display:block;}
+  .card h3{font-size:1.05rem; margin-bottom:8px; font-family:'Tajawal'; font-weight:700; color:var(--coffee);}
+  .card p{font-size:.88rem; color:var(--coffee-2); line-height:1.8;}
+
+  /* ---------- TRANSPARENCY BANNER ---------- */
+  .honest{
+    background:var(--rose-deep); color:var(--paper);
+    text-align:center;
+  }
+  .honest .section-inner{max-width:760px;}
+  .honest h2.title{color:var(--paper);}
+  .honest p{color:#F3DEDE; font-size:1.08rem; line-height:2;}
+
+  /* ---------- FOLLOW / LINKS ---------- */
+  .follow{background:var(--paper); text-align:center;}
+  .follow .section-inner{max-width:640px; margin:0 auto;}
+  .follow-links{display:flex; gap:18px; justify-content:center; margin-top:36px; flex-wrap:wrap;}
+  .platform{
+    display:flex; align-items:center; gap:12px;
+    padding:16px 30px; border-radius:16px;
+    background:var(--cream); border:1px solid rgba(46,32,25,.08);
+    font-weight:700; font-size:1rem; color:var(--coffee);
+    transition:all .25s;
+  }
+  .platform:hover{background:var(--coffee); color:var(--paper); transform:translateY(-3px);}
+  .platform .dot{width:8px; height:8px; border-radius:50%; background:var(--rose-deep);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--coffee); color:#B9A897;
+    text-align:center; padding:50px 6vw 34px; font-size:.85rem;
+  }
+  footer .logo2{font-family:'Aref Ruqaa',serif; font-size:1.4rem; color:var(--rose); margin-bottom:10px; display:block;}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<nav>
+  <div class="logo">Rose 🌹</div>
+  <div class="nav-links">
+    <a href="#idea">الفكرة</a>
+    <a href="#arc">الرحلة</a>
+    <a href="#participate">شاركنا</a>
+    <a href="#follow">تابعنا</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div id="cup-canvas"></div>
+  <div class="eyebrow">لسه مش موجودة</div>
+  <h1>روز <span>مش موجودة</span> لسه<br>إحنا هنبنيها مع بعض</h1>
+  <p class="sub">روز حلم كافيه ومكتبة لسه ما اتولدش. مش هستنى لحد ما يبقى معايا فلوس أفتحه… هبنيه أونلاين قدامكم، خطوة خطوة، من الصفر. وانتم مش هتتفرجوا بس، انتم اللي هتشاركوا في بناءه.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#follow">تعالوا نبدأ الحكاية</a>
+    <a class="btn btn-ghost" href="#idea">اعرف الفكرة</a>
+  </div>
+  <div class="scroll-hint">انزل تحت<span></span></div>
+</section>
+
+<section class="idea" id="idea">
+  <div class="section-inner idea-grid">
+    <div>
+      <span class="eyebrow-sm">الفكرة</span>
+      <h2 class="title">مش عاوزين ننتظر… عاوزين نبني دلوقتي</h2>
+      <p class="lead">
+        الفكرة العادية إنك تجمع فلوس الأول، وبعدين تفتح الكافيه. إحنا هنعمل العكس.
+        هنبني روز أونلاين الأول — قصة، مجتمع، وهوية — وبعدين نحول اللي بنيناه لمكان حقيقي على الأرض.
+        كل فيديو هيبقى خطوة في رحلة حقيقية، مش محتوى بس.
+      </p>
+      <p class="idea-quote">"روز مش موجودة لسه.<br>إحنا هنبنيها مع بعض."</p>
+    </div>
+    <div>
+      <p class="lead" style="margin-top:8px;">
+        روز مش اسم بنت أو شخصية كرتونية — روز هو اسم البراند والحلم نفسه. إحنا اللي هنحكي القصة بصوتنا وبلهجتنا المصرية، عشان الفكرة تطلع من أصلها وتوصل زي ما هي بجد.
+        <br><br>
+        كل حاجة تخص روز — الشعار، الألوان، الديكور، الكتب، أسامي المشروبات، الميرشاندايز، وحتى قرارات البيزنس — هتتبني بمشاركتكم انتم.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="arc" id="arc">
+  <div class="section-inner">
+    <span class="eyebrow-sm">الرحلة</span>
+    <h2 class="title">من حلم لمكان حقيقي</h2>
+    <p class="lead">القصة هتتحكي على خمس مراحل، وإنتم جواها من أول يوم.</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-num">01</span><h3>حلم</h3><p>فكرة كافيه ومكتبة لسه في دماغي بس، وبنعلنها للعالم.</p></div>
+      <div class="tl-item"><span class="tl-num">02</span><h3>مجتمع أونلاين</h3><p>ناس من كل مكان بيتابعوا وبيشاركوا في كل قرار بيخص روز.</p></div>
+      <div class="tl-item"><span class="tl-num">03</span><h3>براند</h3><p>هوية، شخصية، وشكل بصري بيتولدوا مع بعض قدام الكاميرا.</p></div>
+      <div class="tl-item"><span class="tl-num">04</span><h3>بيزنس</h3><p>مصادر دخل حقيقية بتتوثق بالتفصيل: كسبنا كام، وهيروح فين.</p></div>
+      <div class="tl-item"><span class="tl-num">05</span><h3>مكان حقيقي</h3><p>الباب بيتفتح فعلاً — كافيه ومكتبة روز بجد، مبني بإيديكم.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="participate" id="participate">
+  <div class="section-inner">
+    <span class="eyebrow-sm">شاركنا</span>
+    <h2 class="title">إنتم مش هتتفرجوا… إنتم هتبنوا</h2>
+    <p class="lead">كل قرار من دول هيتاخد مع الأودينس، مش بمعزل عنهم.</p>
+    <div class="cards">
+      <div class="card"><span class="ic">🎨</span><h3>الهوية والشعار</h3><p>الألوان واللوجو والشكل العام لروز.</p></div>
+      <div class="card"><span class="ic">🛋️</span><h3>الديكور والأثاث</h3><p>شكل المكان جوه، من الكراسي للإضاءة.</p></div>
+      <div class="card"><span class="ic">📚</span><h3>المكتبة</h3><p>الكتب اللي هتتحط ونوعيتها.</p></div>
+      <div class="card"><span class="ic">☕</span><h3>المنيو</h3><p>القهوة والأكل، وأسامي المشروبات نفسها.</p></div>
+      <div class="card"><span class="ic">🎵</span><h3>الجو العام</h3><p>الموسيقى والإحساس اللي هتحسه جوه روز.</p></div>
+      <div class="card"><span class="ic">🧾</span><h3>قرارات البيزنس</h3><p>حتى قرارات مهمة زي المكان والتوسع.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="honest">
+  <div class="section-inner">
+    <span class="eyebrow-sm" style="color:#F3DEDE;">بصراحة</span>
+    <h2 class="title">هنقول كل حاجة زي ما هي</h2>
+    <p>لو فشلنا في حاجة، هنوريها. لو غلطنا، هنعترف. ولو كسبنا فلوس من اليوتيوب أو من أي مصدر، هنوثق ده كله ونوضح إزاي بيقربنا خطوة من فتح روز الحقيقي.</p>
+  </div>
+</section>
+
+<section class="follow" id="follow">
+  <div class="section-inner">
+    <span class="eyebrow-sm">تابعنا</span>
+    <h2 class="title">تعالوا شوفوا البداية</h2>
+    <p class="lead" style="margin:0 auto;">الرحلة بدأت بالفعل على يوتيوب وتيك توك. تابعونا من هنا.</p>
+    <div class="follow-links">
+      <a class="platform" href="https://youtube.com/@soul-t4s" target="_blank" rel="noopener"><span class="dot"></span> يوتيوب</a>
+      <a class="platform" href="https://www.tiktok.com/@rose.caf58" target="_blank" rel="noopener"><span class="dot"></span> تيك توك</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="logo2">Rose 🌹</span>
+  <p>روز لسه مش موجودة. إحنا هنبنيها مع بعض.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var container = document.getElementById('cup-canvas');
+  var w = container.clientWidth, h = container.clientHeight;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(38, w/h, 0.1, 100);
+  camera.position.set(0, 1.4, 6.2);
+
+  var renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+  container.appendChild(renderer.domElement);
+
+  // lights
+  var key = new THREE.DirectionalLight(0xffe8cf, 1.1);
+  key.position.set(3,5,4);
+  scene.add(key);
+  var fill = new THREE.DirectionalLight(0xc4707d, 0.5);
+  fill.position.set(-4,2,-2);
+  scene.add(fill);
+  scene.add(new THREE.AmbientLight(0xfff2e0, 0.55));
+
+  var group = new THREE.Group();
+  scene.add(group);
+
+  // cup body
+  var cupMat = new THREE.MeshStandardMaterial({color:0x4A342A, roughness:0.45, metalness:0.08});
+  var cupGeo = new THREE.CylinderGeometry(1.05, 0.85, 1.5, 48, 1, true);
+  var cup = new THREE.Mesh(cupGeo, cupMat);
+  cup.position.y = -0.2;
+  group.add(cup);
+
+  // cup base (closed bottom)
+  var baseGeo = new THREE.CircleGeometry(0.85, 48);
+  var base = new THREE.Mesh(baseGeo, cupMat);
+  base.rotation.x = -Math.PI/2;
+  base.position.y = -0.95;
+  group.add(base);
+
+  // coffee surface
+  var coffeeMat = new THREE.MeshStandardMaterial({color:0x2E2019, roughness:0.25, metalness:0.15});
+  var coffeeGeo = new THREE.CircleGeometry(1.0, 48);
+  var coffee = new THREE.Mesh(coffeeGeo, coffeeMat);
+  coffee.rotation.x = -Math.PI/2;
+  coffee.position.y = 0.54;
+  group.add(coffee);
+
+  // rim
+  var rimMat = new THREE.MeshStandardMaterial({color:0xC89B4A, roughness:0.3, metalness:0.5});
+  var rimGeo = new THREE.TorusGeometry(1.05, 0.05, 16, 48);
+  var rim = new THREE.Mesh(rimGeo, rimMat);
+  rim.rotation.x = Math.PI/2;
+  rim.position.y = 0.55;
+  group.add(rim);
+
+  // handle
+  var handleGeo = new THREE.TorusGeometry(0.55, 0.13, 16, 48, Math.PI * 1.4);
+  var handle = new THREE.Mesh(handleGeo, cupMat);
+  handle.position.set(1.25, -0.15, 0);
+  handle.rotation.z = Math.PI * 0.32;
+  handle.rotation.y = Math.PI/2;
+  group.add(handle);
+
+  // a little book resting behind the cup (café + library)
+  var bookMat = new THREE.MeshStandardMaterial({color:0xC4707D, roughness:0.55});
+  var bookGeo = new THREE.BoxGeometry(1.5, 0.22, 1.05);
+  var book = new THREE.Mesh(bookGeo, bookMat);
+  book.position.set(-0.15, -1.15, -0.4);
+  book.rotation.y = 0.35;
+  group.add(book);
+
+  var pagesMat = new THREE.MeshStandardMaterial({color:0xF8F1E6, roughness:0.9});
+  var pagesGeo = new THREE.BoxGeometry(1.4, 0.14, 0.97);
+  var pages = new THREE.Mesh(pagesGeo, pagesMat);
+  pages.position.set(-0.15, -1.05, -0.4);
+  pages.rotation.y = 0.35;
+  group.add(pages);
+
+  // steam particles
+  var steamGroup = new THREE.Group();
+  var steamMat = new THREE.MeshStandardMaterial({color:0xFFFFFF, transparent:true, opacity:0.35, roughness:1});
+  var steamPieces = [];
+  for(var i=0;i<3;i++){
+    var s = new THREE.Mesh(new THREE.SphereGeometry(0.12 - i*0.02, 12, 12), steamMat.clone());
+    s.position.set(0.1*(i-1), 1.0 + i*0.5, 0);
+    steamGroup.add(s);
+    steamPieces.push(s);
+  }
+  group.add(steamGroup);
+
+  group.rotation.x = 0.15;
+
+  var clock = new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    var t = clock.getElapsedTime();
+    group.rotation.y = t * 0.35;
+    steamPieces.forEach(function(s, i){
+      s.position.y = 1.0 + i*0.5 + Math.sin(t*1.2 + i)*0.08;
+      s.material.opacity = 0.25 + Math.sin(t*1.5+i)*0.12;
+    });
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', function(){
+    var w2 = container.clientWidth, h2 = container.clientHeight;
+    camera.aspect = w2/h2;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w2, h2);
+  });
+})();
+</script>
+
+</body>
+</html>
